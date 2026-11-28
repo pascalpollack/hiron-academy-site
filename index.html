@@ -380,6 +380,36 @@
     .dark .btn:hover { color: var(--text); }
     section.dark + section, section + section.dark { border-top: 0; }
     .skip:focus { color: #fffefa; }
+    /* ---- What you get (free vs $10) ---- */
+    .inside h3.sub { font-size: 26px; margin: 44px 0 6px; }
+    .inside .sub-note { margin-bottom: 20px; }
+    .free-grid, .prem-grid, .shots { display: grid; gap: 16px; }
+    .free-grid { grid-template-columns: repeat(3, 1fr); }
+    .free-grid .card, .prem-grid .card { height: 100%; }
+    .free-grid .card h3 { margin-bottom: 2px; }
+    .meta { color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+    .lesson-list { margin: 10px 0 0 18px; color: var(--text); font-size: 15px; }
+    .lesson-list li { margin: 0 0 4px; }
+    .quote-list { display: grid; gap: 16px; margin-top: 8px; }
+    .excerpt { background: var(--bg-1); border: 1px solid var(--line); border-left: 3px solid var(--red); box-shadow: var(--shadow); padding: 20px 24px; margin: 0; }
+    .excerpt p { color: var(--text); font-size: 18px; line-height: 1.6; margin: 0 0 10px; }
+    .excerpt footer { border: 0; padding: 0; font-size: 14px; color: var(--muted); }
+    .shots { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+    .shots figure { margin: 0; }
+    .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--bg-1); }
+    .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .compare-wrap { overflow-x: auto; margin-top: 8px; }
+    table.compare { width: 100%; border-collapse: collapse; background: var(--bg-1); box-shadow: var(--shadow); min-width: 560px; }
+    table.compare th, table.compare td { text-align: left; padding: 14px 18px; border: 1px solid var(--line); vertical-align: top; font-size: 16px; }
+    table.compare thead th { font-family: Rajdhani, Inter, system-ui, sans-serif; font-size: 22px; letter-spacing: 0.04em; background: var(--bg-2); }
+    table.compare thead th.prem { border-top: 3px solid var(--red); }
+    table.compare tbody th { color: var(--muted); font-weight: 600; width: 22%; }
+    .prem-grid { grid-template-columns: repeat(3, 1fr); }
+    .prem-grid .card { padding: 18px; }
+    .prem-grid h3 { font-size: 20px; margin-bottom: 0; }
+    @media (max-width: 900px) {
+      .free-grid, .prem-grid, .shots { grid-template-columns: 1fr; }
+    }
     @media print { body { background: #fff; } }
     @media (max-width: 1099px) {
       nav.links { display: none; }
@@ -405,8 +435,8 @@
     Header button: Join free.
 
     TODO PASCAL (not visible on the page):
-    1. Add 2 to 4 real screenshots of the Classroom (course list, one lesson, Start Here) in the "Inside" section.
-    2. Add a short video (60 to 90 seconds): screen recording of Start Here, day 1.
+    1. Lesson previews are on the page (rendered from lesson text). Still open: 2 to 4 real screenshots of the Classroom taken in the browser (course list, one lesson page, Start Here).
+    2. Still open: a 60 to 90 second video (the About video exists as about-video.mp4 and can be added in the commented <video> block inside #what-you-get).
     3. The numbers on the page are the owner's count: 22 courses, 239 lessons. Free is 7 courses, 72 lessons. Premium is the other 15 courses, 167 lessons, plus the downloads.
     4. Fill in what members have after 30 days, only when you have measured it.
   -->
@@ -521,31 +551,231 @@
       </div>
     </section>
 
-    <section id="what-you-get">
+    <section id="what-you-get" class="inside">
       <div class="wrap">
         <p class="kicker">Inside the classroom</p>
-        <h2>Free courses: Start Here, HIRON Foundation, Memory &amp; Knowledge, Agent Design, ICM, Design &amp; Art Direction, and Video &amp; Multimedia.</h2>
-        <p>The classroom has 22 courses and 239 written lessons. Free is the community plus these 7 courses, 72 lessons. Premium is $10 a month for the other 15 courses, 167 lessons, plus the downloads.</p>
-        <!-- TODO PASCAL: put 2 to 4 real classroom screenshots here (course list, one lesson page, Start Here) and a 60 to 90 second screen recording of day 1. Add alt text. Do not add anything that is not in the classroom. -->
-        <div class="card" style="max-width:760px;margin:8px 0 22px;">
-          <h3>Free: Start Here (15 lessons)</h3>
-          <ul>
-            <li>Read this first, how the Academy works, community rules, how to ask for help</li>
-            <li>Set up your learning system</li>
-            <li>Days 1 to 7 of the Agent Reset: map one agent and one workflow, measure before you change anything, set up an ICM workspace, resume in a fresh session, test one improvement, get a second pair of eyes, review your results</li>
-          </ul>
+        <h2>What you get, free and for $10 a month.</h2>
+        <p>The classroom has 22 courses and 239 written lessons. <strong>Free</strong> is the community plus 7 courses, 72 lessons. <strong>Premium</strong> is $10 a month, cancel anytime: the other 15 courses, 167 lessons, plus the downloads (Starter Template, The HIRON Vault, Widget Library). Everything is in writing, no calls.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://www.skool.com/hiron-academy-2448/about">Join free</a>
+          <span class="cta-note">No application, no trial.</span>
         </div>
-        <div class="card" style="max-width:760px;margin:8px 0 22px;">
-          <h3>Premium, $10 a month: 15 courses and the downloads</h3>
-          <ul>
-            <li>Everything in Free, plus 167 lessons in the other 15 courses</li>
-            <li>Including SMA, The Agent Workshop, Agent Systems, and HIRON OS in Practice</li>
-            <li>Sell Your Agent Work, Durable Agent Workspaces, and Members' Workshop</li>
-            <li>Downloads: Starter Template, The HIRON Vault, Widget Library</li>
-          </ul>
-          <p style="color:var(--text);margin-top:14px;">22 courses and 239 lessons in the classroom. The 7 free courses are open, so you can judge the teaching before you pay. Cancel anytime.</p>
+
+        <h3 class="sub" id="free-courses">Free: 7 courses, 72 lessons</h3>
+        <p class="sub-note">Open to every member from day one. Three real lesson titles from each course.</p>
+        <div class="free-grid">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>Start Here</h3>
+            <div class="meta">15 lessons · Free</div>
+            <p>The 7-day Agent Reset: map one agent and one workflow, measure it, test one improvement and keep your own files.</p>
+            <ul class="lesson-list"><li>Read This First - Your 7-Day Agent Reset</li><li>Day 1 - Map Your Agent and One Workflow</li><li>Day 4 - Resume in a Fresh Session</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>HIRON Foundation</h3>
+            <div class="meta">30 lessons · Free</div>
+            <p>Structure over tool hype: folders any AI understands, handoffs through files, scripts for steady work.</p>
+            <ul class="lesson-list"><li>Placement check in 5 minutes</li><li>A checker must fail</li><li>The fresh-session test</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>Memory &amp; Knowledge</h3>
+            <div class="meta">7 lessons · Free</div>
+            <p>Memory that lasts across sessions: a Markdown vault, session notes, dates and sources on every note.</p>
+            <ul class="lesson-list"><li>The Markdown vault</li><li>Memory across sessions</li><li>Since when, and says who?</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">05</div>
+            <h3>Agent Design</h3>
+            <div class="meta">6 lessons · Free</div>
+            <p>Role, personality and look of an agent: a profile any tool can read, stance as rules, an ethics check as a step.</p>
+            <ul class="lesson-list"><li>The agent profile</li><li>Stance as rules</li><li>A face for the agent: Ron</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">06</div>
+            <h3>ICM</h3>
+            <div class="meta">2 lessons · Free</div>
+            <p>Interpretable Context Methodology by Jake Van Clief: docs versus evidence, one truth per fact.</p>
+            <ul class="lesson-list"><li>Status Diff: Old Docs vs Evidence (v1.1)</li><li>AI Has No Dementia: A Handover for Context</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">14</div>
+            <h3>Design &amp; Art Direction</h3>
+            <div class="meta">6 lessons · Free</div>
+            <p>Set a look, keep it consistent and sign it off with reasons.</p>
+            <ul class="lesson-list"><li>Two looks, one brand</li><li>A style guide from evidence</li><li>Reject with a reason</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">17</div>
+            <h3>Video &amp; Multimedia</h3>
+            <div class="meta">6 lessons · Free</div>
+            <p>Build videos in versions, with a reference clip and a contact sheet instead of guesswork.</p>
+            <ul class="lesson-list"><li>Making-of in versions</li><li>A reference video instead of words</li><li>A 30-second explainer video</li></ul>
+          </article>
         </div>
-        <p>Pascal is early with this community, so there are no member results to show yet. What you can see today is the work itself: the lessons, the exercises and the method.</p>
+
+        <h3 class="sub" id="read-first">Read a few lines before you join</h3>
+        <p class="sub-note">Short excerpts, quoted word for word from free lessons.</p>
+        <div class="quote-list">
+          <blockquote class="excerpt">
+            <p>Pick a task you can repeat this week: turn approved notes into a brief, compare supplied options, or draft a checklist. Use public or fictional material while learning. Keep your real files unchanged.</p>
+            <footer>From Start Here, Day 1 - Map Your Agent and One Workflow, section &ldquo;Choose one useful task&rdquo;. Quoted from the lesson text.</footer>
+          </blockquote>
+          <blockquote class="excerpt">
+            <p>A checker that&#x27;s always green looks exactly like a checker that works. You only notice the difference when something slips through. So in HIRON every criterion gets a red case: an input that&#x27;s wrong on purpose and must give FAIL. If the checker passes it, the checker is broken, not the input.</p>
+            <footer>From HIRON Foundation, 1.7 A checker must fail, section &ldquo;Why&rdquo;. Quoted from the lesson text.</footer>
+          </blockquote>
+          <blockquote class="excerpt">
+            <p>Keeping too much: “Jonas is off sick today” lands in memory and then sticks around for weeks. Both happen when the agent writes to memory on the side. The fix is a fixed step at the end of every session.</p>
+            <footer>From Memory &amp; Knowledge, 3.3 Memory across sessions, section &ldquo;Two mistakes that feed each other&rdquo;. Quoted from the lesson text.</footer>
+          </blockquote>
+        </div>
+
+        <h3 class="sub" id="previews">Lesson previews</h3>
+        <p class="sub-note">The first lines of five free lessons, rendered from the lesson text. These are previews, not screenshots of the classroom.</p>
+        <div class="shots">
+          <figure>
+            <a href="assets/previews/lesson-preview-01-start-here-day-1.png"><img src="assets/previews/lesson-preview-01-start-here-day-1.png" width="1600" height="1000" loading="lazy" alt="Lesson preview: Start Here, Day 1 - Map Your Agent and One Workflow. First lines of the lesson text, rendered as an image."></a>
+            <figcaption>Lesson preview: Start Here, Day 1 - Map Your Agent and One Workflow. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/lesson-preview-02-foundation-checker-must-fail.png"><img src="assets/previews/lesson-preview-02-foundation-checker-must-fail.png" width="1600" height="1000" loading="lazy" alt="Lesson preview: HIRON Foundation, 1.7 A checker must fail. First lines of the lesson text, rendered as an image."></a>
+            <figcaption>Lesson preview: HIRON Foundation, 1.7 A checker must fail. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/lesson-preview-03-memory-across-sessions.png"><img src="assets/previews/lesson-preview-03-memory-across-sessions.png" width="1600" height="1000" loading="lazy" alt="Lesson preview: Memory &amp; Knowledge, 3.3 Memory across sessions. First lines of the lesson text, rendered as an image."></a>
+            <figcaption>Lesson preview: Memory &amp; Knowledge, 3.3 Memory across sessions. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/lesson-preview-05-agent-design-stance-as-rules.png"><img src="assets/previews/lesson-preview-05-agent-design-stance-as-rules.png" width="1600" height="1000" loading="lazy" alt="Lesson preview: Agent Design, 5.3 Stance as rules. First lines of the lesson text, rendered as an image."></a>
+            <figcaption>Lesson preview: Agent Design, 5.3 Stance as rules. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/previews/lesson-preview-14-design-two-looks-one-brand.png"><img src="assets/previews/lesson-preview-14-design-two-looks-one-brand.png" width="1600" height="1000" loading="lazy" alt="Lesson preview: Design &amp; Art Direction, 14.2 Two looks, one brand. First lines of the lesson text, rendered as an image."></a>
+            <figcaption>Lesson preview: Design &amp; Art Direction, 14.2 Two looks, one brand. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
+          </figure>
+        </div>
+        <!-- OPTIONAL, when the About video is uploaded to assets/video/: <video controls preload="none" poster="assets/video/about-video-thumb.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px"><source src="assets/video/about-video.mp4" type="video/mp4"></video> -->
+
+        <h3 class="sub" id="free-vs-10">Free or $10 a month</h3>
+        <p class="sub-note">Same on this page and on Skool.</p>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col" class="prem">Premium, $10 a month</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Join</th><td>At once, no application, no trial</td><td>Upgrade inside the community whenever you want</td></tr>
+              <tr><th scope="row">Community</th><td>Yes, the full feed</td><td>Yes, the full feed</td></tr>
+              <tr><th scope="row">Courses</th><td>7 courses, 72 lessons</td><td>Those 7, plus the other 15 courses, 167 lessons (22 courses, 239 lessons in all)</td></tr>
+              <tr><th scope="row">Premium downloads</th><td>No</td><td>Starter Template, The HIRON Vault, Widget Library</td></tr>
+              <tr><th scope="row">Start Here, 7-day Agent Reset</th><td>Yes, all 15 lessons</td><td>Yes</td></tr>
+              <tr><th scope="row">Help</th><td>In writing, in the community</td><td>In writing, in the community</td></tr>
+              <tr><th scope="row">Calls</th><td>None</td><td>None</td></tr>
+              <tr><th scope="row">Cancel</th><td>Nothing to cancel</td><td>Anytime in Skool</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub" id="premium-preview">With Premium: 15 more courses, 167 lessons</h3>
+        <p class="sub-note">Real lesson titles from each course.</p>
+        <div class="prem-grid">
+          <article class="card">
+            <div class="num">04</div>
+            <h3>The Agent Workshop</h3>
+            <div class="meta">9 lessons · Premium</div>
+            <ul class="lesson-list"><li>Roles</li><li>Loops with brakes</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">07</div>
+            <h3>SMA, built on ICM</h3>
+            <div class="meta">9 lessons · Premium</div>
+            <ul class="lesson-list"><li>Two Ways to Build: Classic ICM or SMA</li><li>The Learning Loop Is a Duty</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">08</div>
+            <h3>How HIRON bots learn</h3>
+            <div class="meta">30 lessons · Premium</div>
+            <ul class="lesson-list"><li>Why bots need school</li><li>Folders instead of an engine</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">09</div>
+            <h3>Starter Template</h3>
+            <div class="meta">1 lesson · Premium</div>
+            <ul class="lesson-list"><li>Download &amp; guide</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">10</div>
+            <h3>Agent Systems</h3>
+            <div class="meta">26 lessons · Premium</div>
+            <ul class="lesson-list"><li>What to use it for</li><li>Strengths &amp; limits (for six agent systems)</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">11</div>
+            <h3>HIRON OS in Practice</h3>
+            <div class="meta">6 lessons · Premium</div>
+            <ul class="lesson-list"><li>Resume after a break</li><li>One pipeline, one example</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">12</div>
+            <h3>The HIRON Vault</h3>
+            <div class="meta">2 lessons · Premium</div>
+            <ul class="lesson-list"><li>Templates</li><li>Your learning cycle</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">13</div>
+            <h3>Widget Library</h3>
+            <div class="meta">1 lesson · Premium</div>
+            <ul class="lesson-list"><li>Download widgets</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">15</div>
+            <h3>4K Graphics &amp; Image AI</h3>
+            <div class="meta">6 lessons · Premium</div>
+            <ul class="lesson-list"><li>Local first, then generate</li><li>Upscale or regenerate?</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">16</div>
+            <h3>Audio &amp; Music</h3>
+            <div class="meta">5 lessons · Premium</div>
+            <ul class="lesson-list"><li>Sound effects from code</li><li>Measure levels, don&#x27;t just listen</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">18</div>
+            <h3>Games</h3>
+            <div class="meta">6 lessons · Premium</div>
+            <ul class="lesson-list"><li>A brief with a stop rule</li><li>A fighting game in the browser</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">19</div>
+            <h3>Philosophy &amp; Psychology</h3>
+            <div class="meta">30 lessons · Premium</div>
+            <ul class="lesson-list"><li>Simulation is not reality</li><li>Plausible is not proven</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">20</div>
+            <h3>Members&#x27; Workshop</h3>
+            <div class="meta">7 lessons · Premium</div>
+            <ul class="lesson-list"><li>Result first</li><li>Maslow never drew a pyramid</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">21</div>
+            <h3>Sell Your Agent Work</h3>
+            <div class="meta">17 lessons · Premium</div>
+            <ul class="lesson-list"><li>Sell the Result, Not the Agent</li><li>Pick a Hungry Market</li></ul>
+          </article>
+          <article class="card">
+            <div class="num">22</div>
+            <h3>Durable Agent Workspaces</h3>
+            <div class="meta">12 lessons · Premium</div>
+            <ul class="lesson-list"><li>Acceptance Before Execution</li><li>Spec to Small Artifact</li></ul>
+          </article>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn" href="https://www.skool.com/hiron-academy-2448/about">Join free</a>
+          <span class="cta-note">Start with the free courses, upgrade later if you want the rest.</span>
+        </div>
+        <p style="margin-top:24px;">Pascal is early with this community, so there are no member results to show yet. What you can see today is the work itself: the lessons, the exercises and the method.</p>
       </div>
     </section>
 
