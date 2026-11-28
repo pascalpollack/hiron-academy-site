@@ -398,6 +398,9 @@
     .shots figure { margin: 0; }
     .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--bg-1); }
     .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .clip { margin: 24px 0 0; max-width: 100%; }
+    .clip video { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); box-shadow: var(--shadow); background: #111; }
+    .clip figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
     .compare-wrap { overflow-x: auto; margin-top: 8px; }
     table.compare { width: 100%; border-collapse: collapse; background: var(--bg-1); box-shadow: var(--shadow); min-width: 560px; }
     table.compare th, table.compare td { text-align: left; padding: 14px 18px; border: 1px solid var(--line); vertical-align: top; font-size: 16px; }
@@ -436,7 +439,7 @@
 
     TODO PASCAL (not visible on the page):
     1. Lesson previews are on the page (rendered from lesson text). Still open: 2 to 4 real screenshots of the Classroom taken in the browser (course list, one lesson page, Start Here).
-    2. Still open: a 60 to 90 second video (the About video exists as about-video.mp4 and can be added in the commented <video> block inside #what-you-get).
+    2. The about video (88 seconds) is on the page in #what-you-get. The vision video is in #vision.
     3. The numbers on the page are the owner's count: 22 courses, 239 lessons. Free is 7 courses, 72 lessons. Premium is the other 15 courses, 167 lessons, plus the downloads.
     4. Fill in what members have after 30 days, only when you have measured it.
   -->
@@ -656,7 +659,12 @@
             <figcaption>Lesson preview: Design &amp; Art Direction, 14.2 Two looks, one brand. Rendered from the lesson text, not a screenshot of the classroom.</figcaption>
           </figure>
         </div>
-        <!-- OPTIONAL, when the About video is uploaded to assets/video/: <video controls preload="none" poster="assets/video/about-video-thumb.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px"><source src="assets/video/about-video.mp4" type="video/mp4"></video> -->
+        <figure class="clip">
+          <video controls preload="none" playsinline poster="assets/video/about-video-thumb.jpg" width="1920" height="1080">
+            <source src="assets/video/about-video.mp4" type="video/mp4">
+          </video>
+          <figcaption>88 seconds: what you get</figcaption>
+        </figure>
 
         <h3 class="sub" id="free-vs-10">Free or $10 a month</h3>
         <p class="sub-note">Same on this page and on Skool.</p>
@@ -776,6 +784,19 @@
           <span class="cta-note">Start with the free courses, upgrade later if you want the rest.</span>
         </div>
         <p style="margin-top:24px;">Pascal is early with this community, so there are no member results to show yet. What you can see today is the work itself: the lessons, the exercises and the method.</p>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="wrap">
+        <p class="kicker">Vision</p>
+        <h2>The vision behind HIRON</h2>
+        <p>A different style from the rest of this page, on purpose. This is the why behind the Academy.</p>
+        <figure class="clip">
+          <video controls preload="none" playsinline poster="assets/video/vision-thumb.jpg" width="960" height="540">
+            <source src="assets/video/vision-50000-minds.mp4" type="video/mp4">
+          </video>
+        </figure>
       </div>
     </section>
 
